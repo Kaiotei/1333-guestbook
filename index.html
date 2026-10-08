@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✟ 1333 COVENANT ✟ - Guestbook</title>
+    <meta name="description" content="Sign the 1333 Covenant guestbook and leave a message for the community - see what fellow visitors have shared.">
+    <meta property="og:title" content="Guestbook - 1333 Covenant">
+    <meta property="og:description" content="Sign the guestbook and leave a message for the 1333 Covenant community.">
+    <meta property="og:type" content="website">
+    <link rel="shortcut icon" href="https://i.imgur.com/YagJJNS.gif">
+    <style>
+        /* ============================================
+           CSS Variables - Terminal Style
+           ============================================ */
+        :root {
+            --purple-main: #C4A8E8;
+            --purple-dark: #96799c;
+            --purple-deeper: #96799c;
+            --purple-mid: #96799c;
+            --purple-gradient-start: rgba(224,208,248,0.96);
+            --purple-gradient-mid: rgba(155,108,216,0.92);
+            --purple-gradient-end: rgba(156,100,210,0.90);
+            --text-dark: #322036;
+            --display-violet: #DDB8FF;
+            --text-white: #fff;
+            --accent-blue: #5B18A8;
+            --accent-hover: #96799c;
+            --neon-green: #9B6CD8;
+            --panel-bg: radial-gradient(circle, rgba(255,255,255,1) 58%, rgba(242,232,255,1) 85%, rgba(220,200,248,1) 100%);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), auto !important;
+        }
+
+        body {
+            font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+            font-size: 13px; color: var(--text-dark);
+            background: #f8f4ff;
+            min-height: 100vh; overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(180,140,240,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 75%, rgba(140,80,220,0.06) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        a { color: var(--accent-blue); text-decoration: none; font-weight: bold; }
+        a:hover { color: var(--accent-hover); }
+
+        ::selection {
+            text-shadow: 0 0 10px #5a29c2, 0 0 20px #5a29c2, 0 0 30px #5a29c2;
+            color: white; background: transparent;
+        }
+
+        /* Scrollbar */
+                ::-webkit-scrollbar { width: 15px; height: 10px; }
+        ::-webkit-scrollbar-thumb:vertical {
+            background: linear-gradient(180deg, #c4a8e8, #96799c);
+            border-top: 1px solid #ddc8f8; border-left: 1px solid #ddc8f8;
+            border-right: 1px solid #96799c; border-bottom: 1px solid #96799c;
+        }
+        ::-webkit-scrollbar-track { background: #f0e8ff; }
+        ::-webkit-scrollbar-button:vertical:increment,
+        ::-webkit-scrollbar-button:vertical:decrement {
+            background: linear-gradient(180deg, #ddc8f8, #9b6cd8);
+            width: 14px; height: 16px;
+            border-top: 1px solid #ddc8f8; border-left: 1px solid #ddc8f8;
+            border-right: 1px solid #96799c; border-bottom: 1px solid #96799c;
+        }
+
+        /* ============ Layout ============ */
+        .main-container { max-width: 750px; margin: 20px auto; padding: 0 20px; }
+
+                .header-title {
+            background: linear-gradient(180deg, #ede0ff 0%, #dcc8f8 50%, #ede0ff 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 3px 14px rgba(155,108,216,0.15);
+            padding: 14px 20px; color: #322036; text-align: center;
+            border-radius: 0 0 0 40px;
+            border: 2px solid #9B6CD8;
+            border-top: none;
+            margin-bottom: 15px;
+        }
+        .header-title h1 { font-size: 22px; margin-bottom: 5px; letter-spacing: 2px; }
+        .header-title p { font-size: 12px; opacity: 0.9; }
+
+        /* ============ Panels ============ */
+        .panel {
+            background: var(--panel-bg); border: 2px solid #9B6CD8;
+            border-radius: 0px 0px 0px 60px; padding: 20px; margin-bottom: 15px;
+        }
+        .panel-alt {
+            background: var(--panel-bg); border: 2px solid #9B6CD8;
+            border-radius: 60px 0px 0px 0px; padding: 20px; margin-bottom: 15px;
+        }
+                .panel-header {
+            background: linear-gradient(180deg, #e8d4ff 0%, #d8bef8 60%, #e8d4ff 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(155,108,216,0.15);
+            padding: 7px 15px; color: #322036; font-size: 12px; font-weight: bold;
+            margin: -20px -20px 15px -20px;
+            letter-spacing: 1px; text-transform: uppercase;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+        }
+        .panel-alt .panel-header { border-radius: 57px 0px 0px 0px; }
+        .panel .panel-header { border-radius: 0; }
+
+        /* ============ Form ============ */
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+        .form-group label { font-size: 12px; font-weight: bold; color: var(--purple-dark); text-shadow: 0 1px 0 rgba(255,255,255,0.5); }
+        .form-group input, .form-group textarea {
+            font-family: 'MS UI Gothic', Arial, sans-serif; font-size: 12px;
+            padding: 10px; border: 1px solid #9B6CD8;
+            background: rgba(255,255,255,0.9); color: var(--text-dark); transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--purple-dark);
+            box-shadow: 0 0 10px rgba(203,169,244,0.4);
+        }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+
+        .char-count {
+            position: absolute; bottom: 6px; right: 8px;
+            font-size: 10px; color: var(--purple-dark);
+        }
+
+        /* Emoji Picker */
+        .emoji-picker label { margin-bottom: 8px; }
+        .emoji-options { display: flex; flex-wrap: wrap; gap: 6px; }
+        .emoji-btn {
+            width: 32px; height: 32px; font-size: 14px;
+            border: 1px solid #9B6CD8;
+            background: white; cursor: pointer !important; transition: transform 0.2s, background 0.2s;
+        }
+        .emoji-btn:hover {
+            transform: scale(1.15);
+            background: rgba(203,169,244,0.2);
+            box-shadow: 0 0 8px rgba(203,169,244,0.4);
+        }
+
+        /* ============ Buttons ============ */
+                .btn {
+            padding: 9px 16px;
+            background: linear-gradient(180deg, #e0ccf8 0%, #c4a8e8 100%);
+            border: 1px solid #9B6CD8; border-top-color: #ede0ff;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            font-family: 'MS UI Gothic', Arial, sans-serif; font-size: 10px;
+            color: #322036;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 2px 2px 0 rgba(155,108,216,0.15);
+            cursor: pointer !important; transition: transform 0.15s, box-shadow 0.15s; display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(180deg, #ceb4f0 0%, #b094d8 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 3px 3px 0 rgba(155,108,216,0.2);
+            color: #1a0438;
+        }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed !important; }
+
+        /* ============ Entry Count Badge ============ */
+        .entry-count {
+            float: right; background: rgba(30,10,50,0.7);
+            color: var(--purple-main); padding: 3px 8px; font-size: 10px;
+        }
+
+        /* ============ Entries ============ */
+        .guestbook-entries { max-height: 500px; overflow-y: auto; padding-top: 5px; }
+
+        .loading-message { text-align: center; padding: 25px; font-size: 12px; color: var(--purple-dark); }
+        .loading-spinner { display: inline-block; animation: spin 1s linear infinite; margin-right: 8px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .no-entries { text-align: center; padding: 30px 15px; font-size: 12px; color: var(--purple-dark); }
+        .no-entries .icon { font-size: 24px; margin-bottom: 10px; display: block; }
+
+        /* ============ Entry Card ============ */
+        .guestbook-entry {
+            background: rgba(203,169,244,0.08); border: 1px solid #9B6CD8;
+            padding: 12px; margin-bottom: 10px; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .guestbook-entry:hover { transform: translateY(-2px); box-shadow: 0 3px 12px rgba(203,169,244,0.3); }
+        .guestbook-entry:last-child { margin-bottom: 0; }
+
+        .entry-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 8px; padding-bottom: 8px;
+            border-bottom: 1px dashed var(--purple-main);
+        }
+        .entry-name {
+            font-family: 'MS UI Gothic', Arial, sans-serif;
+            font-size: 11px; color: var(--purple-dark);
+            font-weight: bold; text-transform: uppercase;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+        }
+        .entry-date { font-size: 10px; color: var(--purple-dark); opacity: 0.7; }
+        .entry-message { font-size: 12px; line-height: 1.5; color: var(--text-dark); margin-bottom: 8px; word-wrap: break-word; }
+        .entry-website { font-size: 10px; color: var(--accent-blue); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .entry-website:hover { color: var(--accent-hover); }
+        .entry-website:empty { display: none; }
+
+        /* ============ Scripture Box ============ */
+        .scripture-box {
+            background: rgba(203,169,244,0.1); border: 2px dashed var(--purple-main);
+            padding: 15px; text-align: center; margin-bottom: 15px;
+        }
+        .scripture-box blockquote { font-size: 12px; font-style: italic; color: var(--purple-dark); line-height: 1.5; margin: 8px 0; }
+        .scripture-box cite { font-size: 11px; color: var(--purple-deeper); display: block; margin-top: 5px; }
+
+        /* ============ Messages ============ */
+        .message-popup {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            padding: 10px 25px; font-family: 'MS UI Gothic', Arial, sans-serif;
+            font-size: 12px; font-weight: bold; z-index: 1000;
+            animation: slideDown 0.3s ease; border: 2px solid #9B6CD8;
+        }
+        .message-popup.success {
+            background: linear-gradient(180deg, var(--purple-gradient-start), var(--purple-gradient-mid));
+            color: #322036; text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(155,108,216,0.15);
+        }
+        .message-popup.error { background: rgba(30,10,50,0.95); color: #ff8fa3; border-color: #ff8fa3; }
+        @keyframes slideDown {
+            0% { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+            100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        /* ============ Footer ============ */
+                .site-footer {
+            text-align: center; padding: 14px;
+            background: linear-gradient(180deg, #ede0ff, #dcc8f8);
+            border-top: 2px solid #9B6CD8;
+            color: #322036; font-size: 11px; margin-top: 20px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+        }
+        .site-footer a { color: #322036; }
+        .site-footer a:hover { color: #1a0438; }
+        .footer-links { margin: 7px 0; }
+        .footer-links a { padding: 0 8px; font-size: 11px; border-right: 1px solid #9B6CD8; }
+        .footer-links a:last-child { border-right: none; }
+        .back-link {
+            display: inline-block; margin-bottom: 12px; padding: 8px 16px;
+            border: 1px solid #9B6CD8;
+            background: linear-gradient(180deg, var(--purple-gradient-start) 5%, var(--purple-gradient-mid) 39%, var(--purple-gradient-end) 92%);
+            color: #322036; font-size: 10px; text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 2px 2px 0 rgba(155,108,216,0.15);
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .back-link:hover { box-shadow: 0 4px 15px rgba(203,169,244,0.5); color: white; }
+
+        /* ============ Responsive ============ */
+        @media (max-width: 500px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .main-container { padding: 0 10px; }
+            .header-title h1 { font-size: 18px; }
+        }
+
+        /* ============ Snowflakes ============ */
+        @keyframes snowflakes-fall { 0% { top: -10%; } 100% { top: 100%; } }
+        @keyframes snowflakes-shake { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(80px); } }
+        .snowflake {
+            position: fixed; top: -10%; z-index: 9999;
+            user-select: none; cursor: default; font-size: 18px;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            pointer-events: none;
+        }
+        .snowflake:nth-of-type(1) { left: 10%; animation-delay: 1s, 1s; }
+        .snowflake:nth-of-type(2) { left: 20%; animation-delay: 6s, .5s; }
+        .snowflake:nth-of-type(3) { left: 30%; animation-delay: 4s, 2s; }
+        .snowflake:nth-of-type(4) { left: 40%; animation-delay: 2s, 2s; }
+        .snowflake:nth-of-type(5) { left: 50%; animation-delay: 8s, 3s; }
+        .snowflake:nth-of-type(6) { left: 60%; animation-delay: 6s, 2s; }
+        .snowflake:nth-of-type(7) { left: 70%; animation-delay: 2.5s, 1s; }
+        .snowflake:nth-of-type(8) { left: 80%; animation-delay: 1s, 0s; }
+        .snowflake:nth-of-type(9) { left: 90%; animation-delay: 3s, 1.5s; }
+        .snowflake:nth-of-type(10) { left: 25%; animation-delay: 2s, 0s; }
+        .snowflake:nth-of-type(11) { left: 35%; animation-delay: 7s, 1s; }
+        .snowflake:nth-of-type(12) { left: 55%; animation-delay: 5s, 3s; }
+
+        .floating-element {
+            position: fixed; font-size: 24px; opacity: 0.3; pointer-events: none;
+            animation: float-drift 8s ease-in-out infinite;
+        }
+        .float-1 { top: 20%; left: 5%; animation-delay: 0s; }
+        .float-2 { top: 60%; right: 5%; animation-delay: 2s; }
+        .float-3 { bottom: 15%; left: 50%; animation-delay: 4s; }
+        @keyframes float-drift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Snowflakes -->
+<div class="snowflakes">
+    <div class="snowflake">♥</div><div class="snowflake">♥</div>
+    <div class="snowflake">♥</div><div class="snowflake">♥</div>
+    <div class="snowflake">♥</div><div class="snowflake">♥</div>
+    <div class="snowflake">♥</div><div class="snowflake">♥</div>
+    <div class="snowflake">♥</div><div class="snowflake">♥</div>
+    <div class="snowflake">♥</div><div class="snowflake">♥</div>
+</div>
+
+<div class="floating-element float-1">✟</div>
+<div class="floating-element float-2">☆</div>
+<div class="floating-element float-3">✟</div>
+
+<div class="main-container">
+    <div class="header-title">
+        <h1>✟ GUESTBOOK ✟</h1>
+        <p>Leave your mark in our digital sanctuary</p>
+    </div>
+
+    <!-- Sign Form -->
+    <div class="panel">
+        <div class="panel-header">&#x25A4; SIGN THE GUESTBOOK</div>
+        <form id="guestbookForm" class="contact-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="guestName">✟ Name *</label>
+                    <input type="text" id="guestName" name="name" required maxlength="50" placeholder="Your name...">
+                </div>
+                <div class="form-group">
+                    <label for="guestWebsite">▷ Website</label>
+                    <input type="url" id="guestWebsite" name="website" placeholder="https://...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="guestMessage">▷ Message *</label>
+                <textarea id="guestMessage" name="message" required maxlength="500" rows="4" placeholder="Leave a message..."></textarea>
+                <span class="char-count"><span id="charCount">0</span>/500</span>
+            </div>
+            <div class="form-group emoji-picker">
+                <label>Add an emoji:</label>
+                <div class="emoji-options">
+                    <button type="button" class="emoji-btn" data-emoji="✟">✟</button>
+                    <button type="button" class="emoji-btn" data-emoji="✟">✟</button>
+                    <button type="button" class="emoji-btn" data-emoji="♥">♥</button>
+                    <button type="button" class="emoji-btn" data-emoji="✦">✦</button>
+                    <button type="button" class="emoji-btn" data-emoji="✟">✟</button>
+                    <button type="button" class="emoji-btn" data-emoji="✦">✦</button>
+                    <button type="button" class="emoji-btn" data-emoji="✦">✦</button>
+                    <button type="button" class="emoji-btn" data-emoji="☆">☆</button>
+                </div>
+            </div>
+            <button type="submit" class="btn" id="submitBtn">✟ SIGN GUESTBOOK ✟</button>
+        </form>
+    </div>
+
+    <!-- Entries List -->
+    <div class="panel-alt">
+        <div class="panel-header">♦ GUESTBOOK ENTRIES <span class="entry-count" id="entryCount">0 entries</span></div>
+        <div class="guestbook-entries" id="guestbookEntries">
+            <div class="loading-message">
+                <span class="loading-spinner">✟</span>
+                Loading entries...
+            </div>
+        </div>
+    </div>
+
+    <div class="scripture-box">
+        <blockquote>"Therefore encourage one another and build each other up, just as in fact you are doing."</blockquote>
+        <cite> - 1 Thessalonians 5:11</cite>
+    </div>
+
+    <!-- Footer -->
+    <div class="site-footer">
+        <marquee scrollamount="2" style="margin: 8px 0;">
+            ✟ Guestbook ✟ Leave Your Mark ✟ God Bless ✟
+        </marquee>
+        <div>Built for <a href="https://1333covenant.com/guestbook/">13 &lt;33 Covenant</a> ◆ AGPL-3.0</div>
+    </div>
+</div>
+
+<!-- Entry Template (hidden) -->
+<template id="entryTemplate">
+    <div class="guestbook-entry">
+        <div class="entry-header">
+            <span class="entry-name"></span>
+            <span class="entry-date"></span>
+        </div>
+        <p class="entry-message"></p>
+        <a class="entry-website" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+</template>
+
+<script src="guestbook.js"></script>
+
+</body>
+</html>
