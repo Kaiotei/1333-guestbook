@@ -1,0 +1,24 @@
+{
+  "name": "Guestbook",
+  "short_name": "Guestbook",
+  "description": "Guestbook lets visitors to your website sign their name and leave a message, which shows up for everyone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#322036",
+  "theme_color": "#322036",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,43 +1,12 @@
-// ===== GUESTBOOK CONFIGURATION =====
-// 
-// SETUP INSTRUCTIONS:
-// 1. Go to https://firebase.google.com/ and create a free account
-// 2. Create a new project (any name)
-// 3. Go to "Build" > "Realtime Database" and create a database
-// 4. Set rules to allow read/write (for testing):
-//    {
-//      "rules": {
-//        ".read": true,
-//        ".write": true
-//      }
-//    }
-// 5. Go to Project Settings > General > Your apps > Add web app
-// 6. Copy your config values below
-//
-// For better security, set these rules instead:
-// {
-//   "rules": {
-//     "guestbook": {
-//       ".read": true,
-//       ".write": "newData.hasChildren(['name', 'message', 'timestamp'])"
-//     }
-//   }
-// }
+/* Guestbook - messages saved to the owner's own Firebase Realtime Database.
+   Settings and the database connection live in config.js (made with setup.html).
+   With no database connected it runs in demo mode and says so on the page. */
 
-const GUESTBOOK_FIREBASE_CONFIG = {
-    // Paste your Firebase web app config here. Until you do, the guestbook
-    // runs in demo mode and keeps entries in this browser's localStorage.
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "",
-    appId: ""
-};
+const CFG = window.GUESTBOOK_CONFIG || {};
+const GUESTBOOK_FIREBASE_CONFIG = CFG.firebase || {};
 
 // Check if Firebase is configured
-const isFirebaseConfigured = GUESTBOOK_FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
+const isFirebaseConfigured = !!(GUESTBOOK_FIREBASE_CONFIG.apiKey && /^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/i.test(GUESTBOOK_FIREBASE_CONFIG.databaseURL || ''));
 
 // ===== STORAGE MODE =====
 // Uses Firebase if configured, otherwise falls back to localStorage (demo mode)
@@ -52,7 +21,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.body.classList.add('embed-mode');
     }
     
+    applyConfig();
     await initializeStorage();
+    document.getElementById('demo-note').hidden = useFirebase && !!db;
     initForm();
     await loadEntries();
 });
@@ -64,21 +35,16 @@ async function initializeStorage() {
             // Load Firebase SDK dynamically
             await loadFirebaseSDK();
             
-            // Name the app 'guestbook'. The account widget (auth.js) creates its own
-            // named app on a different Firebase project, so a bare apps.length check
-            // would skip init here and point the database at the wrong project.
+            // A named app, so another Firebase app on the same page can never be picked up by mistake.
             const guestbookApp = firebase.apps.find(app => app.name === 'guestbook')
                 || firebase.initializeApp(GUESTBOOK_FIREBASE_CONFIG, 'guestbook');
             db = firebase.database(guestbookApp);
-            console.log('✟ Guestbook: Firebase connected');
         } catch (error) {
             console.warn('Firebase initialization failed, using localStorage:', error);
             useFirebase = false;
             firebaseFailed = true;
         }
     } else {
-        console.log('✟ Guestbook: Using localStorage (demo mode)');
-        console.log('To enable cloud storage, configure Firebase in guestbook.js');
     }
 }
 
@@ -94,10 +60,7 @@ function loadFirebaseSDK() {
         document.head.appendChild(script);
     });
 
-    // Another script on the page (an account widget, say) may already have loaded
-    // firebase-app-compat without the database service, so test for the service.
-    // Test for what we actually use, or we skip loading the database SDK and
-    // firebase.database() throws straight into the localStorage fallback.
+    // Test for the database service itself, not just the firebase namespace.
     if (typeof firebase !== 'undefined' && typeof firebase.database === 'function') {
         return Promise.resolve();
     }
@@ -155,10 +118,17 @@ function initForm() {
         submitBtn.textContent = 'SENDING...';
         
         try {
+            const site = safeWebsite(website);
+            if (website && !site) {
+                showMessage('Website must start with http:// or https://', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = CFG.button || 'SIGN GUESTBOOK';
+                return;
+            }
             const entry = {
-                name: sanitizeInput(name),
-                website: website ? sanitizeInput(website) : '',
-                message: sanitizeInput(message),
+                name: name.slice(0, 50),
+                website: site,
+                message: message.slice(0, 500),
                 timestamp: Date.now()
             };
             
@@ -168,7 +138,7 @@ function initForm() {
             form.reset();
             charCount.textContent = '0';
             
-            showMessage('✟ Thank you for signing! God bless! ✟', 'success');
+            showMessage(CFG.thanks || 'Thank you for signing!', 'success');
             loadEntries();
             
         } catch (error) {
@@ -177,7 +147,7 @@ function initForm() {
         }
         
         submitBtn.disabled = false;
-        submitBtn.textContent = '✟ SIGN GUESTBOOK ✟';
+        submitBtn.textContent = CFG.button || 'SIGN GUESTBOOK';
     });
 }
 
@@ -269,9 +239,11 @@ function createEntryElement(entry) {
     dateEl.textContent = formatDate(entry.timestamp);
     messageEl.textContent = entry.message;
     
-    if (entry.website) {
-        websiteEl.href = entry.website;
-        websiteEl.textContent = '► ' + new URL(entry.website).hostname;
+    // Only real web addresses become links; anything else (javascript:, junk) is dropped.
+    const site = safeWebsite(entry.website);
+    if (site) {
+        websiteEl.href = site;
+        websiteEl.textContent = '► ' + new URL(site).hostname;
     } else {
         websiteEl.remove();
     }
@@ -280,10 +252,38 @@ function createEntryElement(entry) {
 }
 
 // ===== UTILITY FUNCTIONS =====
-function sanitizeInput(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+function safeWebsite(str) {
+    if (!str) return '';
+    try {
+        const u = new URL(String(str).trim());
+        return (u.protocol === 'https:' || u.protocol === 'http:') && u.href.length <= 200 ? u.href : '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function applyConfig() {
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    document.title = CFG.title || 'Guestbook';
+    set('gb-title', CFG.title || 'Guestbook');
+    set('gb-intro', CFG.intro || '');
+    set('gb-footer', CFG.footer || '');
+    set('submitBtn', CFG.button || 'SIGN GUESTBOOK');
+    if (CFG.verseText) {
+        set('gb-verse-text', '"' + CFG.verseText + '"');
+        set('gb-verse-ref', CFG.verseRef ? ' - ' + CFG.verseRef : '');
+        document.getElementById('gb-verse').hidden = false;
+    }
+    const box = document.getElementById('gb-symbols');
+    Array.from(CFG.symbols || '').slice(0, 12).forEach(ch => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'emoji-btn';
+        b.dataset.emoji = ch;
+        b.textContent = ch;
+        box.appendChild(b);
+    });
+    if (!box.children.length) box.parentElement.hidden = true;
 }
 
 function formatDate(timestamp) {

@@ -1,35 +1,37 @@
 # Guestbook
 
-A retro web guestbook on Firebase Realtime Database, with live updates.
+A guestbook for your site, with messages that appear live.
 
-**Live demo:** https://kaiotei.github.io/1333-guestbook/
+Part of the [1333 TD&R](https://1333covenant.com/tdr/) app collection from 13 &lt;33 Covenant. Free and open source.
 
-Built by [Kaiotei](https://github.com/Kaiotei) for [13 <33 Covenant](https://1333covenant.com) and released as one of its open-source apps.
+**[Download the latest version (.zip)](https://github.com/Kaiotei/1333-guestbook/releases/latest/download/1333-guestbook.zip)** | [Live demo](https://1333covenant.com/guestbook/)
 
-## Features
+## What it does
 
-- Name, website and message, a character counter and a symbol picker.
-- Entries update live from Firebase.
-- Runs in localStorage demo mode until you add your Firebase config, and says so.
+- Visitors leave a name and a message.
+- New messages show up for everyone without a refresh.
 
-## Run it
+## What you set up
 
-Open `index.html` through any static server (or GitHub Pages).
+- A title and welcome line for your guestbook
+- A free Firebase database, which we set up with you
 
-## Make it yours
+## Where it runs
 
-1. Create a Firebase project and a Realtime Database.
-2. Add a web app and paste its config into `GUESTBOOK_FIREBASE_CONFIG` at the top of `guestbook.js`.
-3. Set database rules. A safe starting point is in the comment at the top of `guestbook.js`.
+- **Web**: Upload the folder to any static host and it runs at your own web address.
 
-The script creates its own named Firebase app, so it can share a page with other Firebase code.
+## Get started
 
-**Stack:** Vanilla JS, Firebase Realtime Database (compat SDK, loaded on demand).
+1. Download the zip and unzip it.
+2. Open `START-HERE.html` in your browser and follow the steps.
+3. Put the folder on any static host (Neocities, GitHub Pages, Netlify and so on).
+
+Rather not do it yourself? [Request setup](https://1333covenant.com/tdr/#app-guestbook) and we will set it up for you.
+
+## Privacy
+
+**Public by design.** This app shows what you choose to publish. Nothing private is stored in it.
 
 ## License
 
-[AGPL-3.0](LICENSE). You can use, change and build on this. If you run a modified version for others over a network, you must share its source under the same license. Keep the credit to 13 <33 Covenant.
-
-## More from 13 <33 Covenant
-
-[1333-island-world](https://github.com/Kaiotei/1333-island-world) · [1333-changing-room](https://github.com/Kaiotei/1333-changing-room) · [1333-whole-armor](https://github.com/Kaiotei/1333-whole-armor) · [1333-globe](https://github.com/Kaiotei/1333-globe) · [1333-jacobs-ladder](https://github.com/Kaiotei/1333-jacobs-ladder) · [1333-angelhub](https://github.com/Kaiotei/1333-angelhub) · [1333-bible-study](https://github.com/Kaiotei/1333-bible-study) · [1333-moon-calendar](https://github.com/Kaiotei/1333-moon-calendar) · [1333-chat-widget](https://github.com/Kaiotei/1333-chat-widget) · [1333-contrast-check](https://github.com/Kaiotei/1333-contrast-check)
+Code: MIT, see `LICENSE`. Images and artwork: all rights reserved, see `ASSETS-LICENSE.txt`. Third-party parts: see `THIRD-PARTY.txt`.

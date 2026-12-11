@@ -1,0 +1,5 @@
+Third-party parts of Guestbook
+==============================
+
+Firebase JavaScript SDK 9.22.0 (app + realtime database, loaded from gstatic.com). Apache License 2.0. https://firebase.google.com
+database.rules.json: security rules for your database, made for this app.
